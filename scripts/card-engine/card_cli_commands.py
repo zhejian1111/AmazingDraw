@@ -392,7 +392,7 @@ def cmd_fill(args):
             if not progress.get('elevation'):
                 return "💡 下一步: fill --phase elevation --card <id> ..."
             if card.get('workflow_mode') == 'chain':
-                return f"💡 下一步: chain --resume {card.get('card_id', '<id>')}"
+                return f"💡 下一步: render --card {card.get('card_id', '<id>')} 取成品提示词"
             return "💡 下一步: render → check → 交付中英双版提示词"
 
         if phase == 'slots' and not progress.get('director'):
@@ -1419,7 +1419,7 @@ def cmd_mend(args):
         refreshed = load_card(card_id)
         status = refreshed.get('status', '')
         if status == 'validated':
-            print("✅ 校验通过! 可以 chain --resume 提交了")
+            print("✅ 校验通过！可交付中文 + 英文双版提示词")
         else:
             validation = refreshed.get('_validation', {}) or {}
             details = validation.get('error_details') or []
@@ -1921,7 +1921,7 @@ def cmd_chain(args):
             print(f'🧾 单卡模板示例: {template_info["per_card_paths"][0]}')
         print('→ AI 可直接按模板填 theme_zh / director / slots / story_elevation_zh，再用 fill --json-file 一次导入（连抽勿拆 --phase）')
         print('→ 骨架不贴合时,可在 fill 阶段原地改造,或重抽;展示用场景名须与 scene.keywords 一致')
-        print('→ fill 完成后,用 chain --resume <id> 逐个提交')
+        print('→ fill 完成后，用 render --card <id> 出提示词（本分支只交付文本，不入队出图）')
         hint_card = None
         try:
             hint_card = load_card(ids[0])
