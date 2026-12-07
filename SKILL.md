@@ -101,6 +101,7 @@ python3 scripts/card-engine/card_cli.py mend    --card <id> --set <field> --valu
 python3 scripts/card-engine/card_cli.py search  --scene|--person|--trope <关键词>
 python3 scripts/card-engine/card_cli.py storyboard <init|plan|confirm|prepare-fill|run|retry>
 python3 scripts/card-engine/card_cli.py workflow|progress|prune|record|archive|doc|resolve
+python3 scripts/card-engine/scene_decontam.py --card <id>   # 校园语义净化（见 3.1）
 ```
 
 **已移除 / 不可用**（执行会直接报未知命令，不要尝试调用）：`submit`、`direct`、`featured`、`rerender`、`queue`、ComfyUI / WebUI 启停脚本。
@@ -113,6 +114,27 @@ python3 scripts/card-engine/card_cli.py workflow|progress|prune|record|archive|d
 - 不要使用 `--scene 校园` / `学校` / `教室` / `学园祭` / `社团摊位` 这类校园指向词；这些词不会命中任何条目，会被当成库外手工场景，导致风格漂移。
 - 需要「青春感」请改用非校园场景表达，例如：`公交站雨棚下`、`便利店夜班`、`公寓楼道`、`网吧包间`、`地下停车场`、`天台晾衣区`、`更衣室长凳旁`。
 - 其余库照常可用：`general_scenes`（日常）、`medical_scenes`（医疗）、`workplace_scenes`（职场）、`sm_scenes`、`special_scenes`、`perspective_scenes`（视角，默认权重 0）、`ancient_scenes`（古风）。
+
+### 3.1 校园语义净化（必做）
+
+禁库成功不代表校园语义绝迹：少数带 `school-*` 标记的条目能被显式 label 命中。建卡后、`fill` 之前检查卡片的 `scene` 字段，命中任一即先净化：
+
+- `scene.source_entry` 以 `school` 开头；
+- `scene.tags` 含 `school` / `classroom` / `campus` / `dorm` / `student` 等；
+- `scene.keywords` 出现 `school` / `classroom` / `campus` / `dorm`。
+
+净化命令（改写 name / label / keywords / tags，清空 source_entry，转为自由场景）：
+
+```bash
+python3 scripts/card-engine/scene_decontam.py --card <card_id> --dry-run
+python3 scripts/card-engine/scene_decontam.py --card <card_id>
+# 需精确指定时：
+python3 scripts/card-engine/scene_decontam.py --card <id> \
+  --name "老公寓楼梯间" \
+  --keywords "old walk-up apartment stairwell, worn concrete steps, sodium street light through a dirty window, empty landings"
+```
+
+净化后展示用场景名必须与 `scene.keywords` 语义一致（如 `老公寓楼梯间` ↔ `old walk-up apartment stairwell`）。
 
 ---
 

@@ -79,9 +79,17 @@ python3 scripts/card-engine/card_cli.py search --scene 走廊
 "scene_library_weights": { "school_scenes": 5 }
 ```
 
+少数带 `school-*` 标记的条目仍可被显式 label 命中，用净化工具改写为自由场景：
+
+```bash
+python3 scripts/card-engine/scene_decontam.py --card <id> --dry-run
+python3 scripts/card-engine/scene_decontam.py --card <id>
+```
+
 ## 📚 文档
 
 - `SKILL.md` —— Agent 执行契约（提示词模式 + 双语交付）
+- `scripts/card-engine/scene_decontam.py` —— 校园语义净化工具
 - `doc/webui/CARD_ENGINE_COMMANDS.md` —— CLI 速查
 - `doc/cli/DRAW_GUIDE.md` —— 常规模式交互
 - `doc/cli/CHECK_PITFALLS.md` —— 高频避坑
