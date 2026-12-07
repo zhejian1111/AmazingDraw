@@ -43,13 +43,13 @@ python3 card_cli.py mend --card <id> --undo | --history     # 撤销 / 修改记
 
 ## 二、常规单卡模式（精细打磨）
 
-> 闭环：`create` → `fill` → `options --auto` → `patch`（按需）→ `present` → `render` → `check` → `submit --confirm`。
+> 闭环（提示词模式）：`create` → `fill` → `options --auto`（按需）→ `patch`（按需）→ `render` → `check` → 交付中文 + 英文双版提示词。本分支不入 GPU 队列。
 
 ### 4. 创建 `create`
 
 ```bash
 python3 card_cli.py create --user-input "可爱风格"
-python3 card_cli.py create --person "女大学生" --scene "校园" --aspect portrait --user-input "高冷风格"
+python3 card_cli.py create --person "女大学生" --scene "公寓楼道" --aspect portrait --user-input "高冷风格"
 python3 card_cli.py create --person "护士" --profile nurse-milk --seed 123456 --workflow moody_zib_zit --bundle --user-input "加入宠物元素"
 ```
 
@@ -152,7 +152,7 @@ python3 card_cli.py prune --include-drafts --draft-days 7 --yes # 顺带清理�
 
 ```bash
 python3 card_cli.py doc pitfalls|draw|避坑         # 查阅核心文档
-python3 card_cli.py search --scene 走廊|校园|颜射视角
+python3 card_cli.py search --scene 走廊|日常|颜射视角
 python3 card_cli.py search --person 护士
 python3 card_cli.py search --trope 深喉|鱼眼
 python3 card_cli.py resolve --scene-library general_scenes --include-tags office --exposure-focus auto

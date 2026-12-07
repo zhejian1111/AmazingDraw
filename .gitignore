@@ -1,0 +1,17 @@
+# 运行时与本地文件
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+.DS_Store
+Thumbs.db
+
+# 运行期配置（由 config.example.json 生成，不入库）
+config.json
+scripts/config.json
+card_engine_core/config.json
+
+# 本地输出
+*.log
+tmp/
+out/

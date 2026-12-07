@@ -26,7 +26,7 @@
   "default_workflow": "moody_moss",
   "scene_cooldown_window": 9,
   "scene_library_weights": {
-    "school_scenes": 5,
+    "school_scenes": 0,
     "general_scenes": 5,
     "medical_scenes": 3,
     "workplace_scenes": 3,
@@ -39,8 +39,8 @@
     "libraries": {
       "school_scenes": {
         "type": "scene",
-        "enabled": true,
-        "name": "校园场景",
+        "enabled": false,
+        "name": "校园场景（已禁用）",
         "file": "school_scenes.json"
       },
       "general_scenes": {

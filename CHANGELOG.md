@@ -2,6 +2,15 @@
 
 发行包版本是 GitHub Releases 的 tag（`v主.次.补`）。四个 zip 文件名仍是平台 × Python（`AmazingDraw-darwin-cp39.zip` 这类），不把版本写进文件名。zip 根有 `VERSION` 和本文件。
 
+## 0.1.26-prompt — 2026-12-07（提示词分支）
+
+- **只出提示词**：删除 `scripts/gpu-pipeline/`、`card_engine_core/gpu-pipeline/`、`workflows/`、`install_hints/`，CLI 不再包含任何 ComfyUI 入队路径
+- **CLI 裁剪**：移除 `submit` / `direct` / `featured` / `rerender` / `queue` 子命令（解释器与派发表同步删除）；`chain --resume` 强制 `dry-run`，只跑 render → check → autofix
+- **移除 WebUI**：删除 `scripts/webui/` 与对应文档（卡片工作台 / 相册 / 队列）
+- **禁用校园场景**：`config.example.json` 中 `school_scenes.enabled=false`、`scene_library_weights.school_scenes=0`，词库模板中校园条目一并清理
+- **双语交付**：`SKILL.md` 规定每次抽卡必须输出「中文提示词 + 英文提示词」两个独立代码框
+- **Windows 兼容**：`scripts/validation/check_prompt*.sh` 支持 `py -3.12` 回退；Windows 上编译版深度校验器（依赖 `os.fchmod`）自动降级为跳过，不阻断交付
+
 ## 0.1.26 — 2026-11-29
 
 - 统一升级 Python 3.12：停止构建 3.9 包，精简为 macOS / Windows 两套 `cp312` 包；`install.sh` 支持 macOS 自动补装 Python 3.12
